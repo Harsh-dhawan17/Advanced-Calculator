@@ -1,0 +1,386 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and theme styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Dark theme */
+body.dark {
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+}
+
+/* Neon theme */
+body.neon {
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+}
+
+/* Main calculator container */
+.calculator {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dark theme calculator */
+.dark .calculator {
+    background: rgba(30, 30, 30, 0.95);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Neon theme calculator */
+.neon .calculator {
+    background: rgba(26, 26, 46, 0.95);
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+/* Header section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Title styling */
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dark .title {
+    background: linear-gradient(45deg, #64ffda, #00bcd4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.neon .title {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+/* Theme toggle buttons */
+.theme-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: scale(0.8);
+}
+
+.theme-btn:hover {
+    transform: scale(1);
+}
+
+.theme-btn.light { 
+    background: linear-gradient(45deg, #667eea, #764ba2); 
+}
+
+.theme-btn.dark { 
+    background: linear-gradient(45deg, #2c3e50, #3498db); 
+}
+
+.theme-btn.neon { 
+    background: linear-gradient(45deg, #0f0f23, #00ffff); 
+}
+
+/* Display container */
+.display-container {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.dark .display-container {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.neon .display-container {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+/* Expression display */
+.expression {
+    font-size: 16px;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    min-height: 20px;
+}
+
+.dark .expression {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.neon .expression {
+    color: rgba(0, 255, 255, 0.7);
+}
+
+/* Result display */
+.result {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: right;
+    word-wrap: break-word;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Button grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Base button styling */
+.btn {
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Number buttons */
+.btn.number {
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    color: #333;
+}
+
+/* Operator buttons */
+.btn.operator {
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    color: white;
+}
+
+/* Function buttons */
+.btn.function {
+    background: linear-gradient(145deg, #ffecd2, #fcb69f);
+    color: #333;
+}
+
+/* Clear buttons */
+.btn.clear {
+    background: linear-gradient(145deg, #ff6b6b, #ee5a24);
+    color: white;
+}
+
+/* Equals button */
+.btn.equals {
+    background: linear-gradient(145deg, #00d2ff, #3a7bd5);
+    color: white;
+    grid-column: span 2;
+}
+
+/* Dark theme button styles */
+.dark .btn.number {
+    background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+    color: white;
+}
+
+.dark .btn.function {
+    background: linear-gradient(145deg, #64ffda, #00bcd4);
+    color: #1a1a1a;
+}
+
+/* Neon theme button styles */
+.neon .btn.number {
+    background: linear-gradient(145deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.05));
+    color: #00ffff;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.neon .btn.operator {
+    background: linear-gradient(145deg, rgba(255, 0, 255, 0.2), rgba(255, 0, 255, 0.1));
+    color: #ff00ff;
+    border: 1px solid rgba(255, 0, 255, 0.5);
+}
+
+.neon .btn.function {
+    background: linear-gradient(145deg, rgba(0, 255, 0, 0.2), rgba(0, 255, 0, 0.1));
+    color: #00ff00;
+    border: 1px solid rgba(0, 255, 0, 0.5);
+}
+
+.neon .btn:hover {
+    box-shadow: 0 0 20px currentColor;
+}
+
+/* History section */
+.history {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.dark .history {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.neon .history {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+/* History title */
+.history-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Clear history button */
+.clear-history {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.clear-history:hover {
+    background: rgba(255, 107, 107, 0.1);
+}
+
+/* History items */
+.history-item {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dark .history-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.neon .history-item {
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.history-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+/* Ripple effect animation */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Error styling */
+.error {
+    color: #ff6b6b !important;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .calculator {
+        padding: 20px;
+        max-width: 350px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+    
+    .btn {
+        height: 50px;
+        font-size: 16px;
+    }
+    
+    .result {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harsh Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <!-- Header with title and theme toggles -->
+        <div class="header">
+            <div class="title">My Calculator</div>
+            <div class="theme-toggle">
+                <button class="theme-btn light" onclick="setTheme('light')"></button>
+                <button class="theme-btn dark" onclick="setTheme('dark')"></button>
+                <button class="theme-btn neon" onclick="setTheme('neon')"></button>
+            </div>
+        </div>
+        
+        <!-- Display area for expression and result -->
+        <div class="display-container">
+            <div class="expression" id="expression"></div>
+            <div class="result" id="result">0</div>
+        </div>
+        
+        <!-- Calculator buttons grid -->
+        <div class="buttons">
+            <!-- Row 1: Clear buttons and trigonometric functions -->
+            <button class="btn clear" onclick="clearAll()">AC</button>
+            <button class="btn clear" onclick="clearEntry()">CE</button>
+            <button class="btn function" onclick="appendFunction('sin(')">sin</button>
+            <button class="btn function" onclick="appendFunction('cos(')">cos</button>
+            <button class="btn function" onclick="appendFunction('tan(')">tan</button>
+            
+            <!-- Row 2: Logarithmic and power functions -->
+            <button class="btn function" onclick="appendFunction('log(')">log</button>
+            <button class="btn function" onclick="appendFunction('ln(')">ln</button>
+            <button class="btn function" onclick="appendFunction('sqrt(')">√</button>
+            <button class="btn operator" onclick="appendOperator('^')">x^y</button>
+            <button class="btn operator" onclick="appendOperator('/')" >÷</button>
+            
+            <!-- Row 3: Constants and numbers 7-9 -->
+            <button class="btn function" onclick="appendNumber('π')">π</button>
+            <button class="btn function" onclick="appendNumber('e')">e</button>
+            <button class="btn number" onclick="appendNumber('7')">7</button>
+            <button class="btn number" onclick="appendNumber('8')">8</button>
+            <button class="btn number" onclick="appendNumber('9')">9</button>
+            
+            <!-- Row 4: Multiplication and numbers 4-6 -->
+            <button class="btn operator" onclick="appendOperator('*')">×</button>
+            <button class="btn function" onclick="appendFunction('('))">(</button>
+            <button class="btn number" onclick="appendNumber('4')">4</button>
+            <button class="btn number" onclick="appendNumber('5')">5</button>
+            <button class="btn number" onclick="appendNumber('6')">6</button>
+            
+            <!-- Row 5: Subtraction and numbers 1-3 -->
+            <button class="btn operator" onclick="appendOperator('-')">−</button>
+            <button class="btn function" onclick="appendFunction(')')">)</button>
+            <button class="btn number" onclick="appendNumber('1')">1</button>
+            <button class="btn number" onclick="appendNumber('2')">2</button>
+            <button class="btn number" onclick="appendNumber('3')">3</button>
+            
+            <!-- Row 6: Addition, zero, decimal, and equals -->
+            <button class="btn operator" onclick="appendOperator('+')">+</button>
+            <button class="btn function" onclick="toggleSign()">±</button>
+            <button class="btn number" onclick="appendNumber('0')">0</button>
+            <button class="btn number" onclick="appendNumber('.')">.</button>
+            <button class="btn equals" onclick="calculate()">=</button>
+        </div>
+        
+        <!-- History section -->
+        <div class="history">
+            <div class="history-title">
+                History
+                <button class="clear-history" onclick="clearHistory()">Clear</button>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
